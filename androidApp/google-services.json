@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1085801545111",
+    "project_id": "kmptest-499105",
+    "storage_bucket": "kmptest-499105.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1085801545111:android:a7c0a6130843ac7d18d8d2",
+        "android_client_info": {
+          "package_name": "com.ammad.myapplication"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD0CoM-vGhQJhBTvwcUnP1sFU7ooQPNfx0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
