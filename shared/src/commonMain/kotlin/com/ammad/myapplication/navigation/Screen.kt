@@ -5,7 +5,8 @@ import kotlinx.serialization.Serializable
 @Serializable
 sealed class Screen {
     @Serializable
-    object Login
+    data object Login : Screen()
+
     @Serializable
-    object Dashboard
+    data object Dashboard : Screen()
 }
