@@ -1,14 +1,14 @@
 package com.ammad.myapplication.data.repository
 
 import com.ammad.myapplication.domain.model.AuthUser
-import com.ammad.myapplication.domain.repository.Authenticator
+import com.ammad.myapplication.domain.repository.AuthenticatorRepository
 import dev.gitlive.firebase.Firebase
 import dev.gitlive.firebase.auth.FirebaseUser
 import dev.gitlive.firebase.auth.auth
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-class FirebaseAuthenticator : Authenticator {
+class AuthenticatorRepositoryImpl : AuthenticatorRepository {
 
     private val auth = Firebase.auth
 

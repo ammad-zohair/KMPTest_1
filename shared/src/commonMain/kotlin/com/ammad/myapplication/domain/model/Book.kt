@@ -4,7 +4,5 @@ data class Book(
     val userId: String,
     val title: String,
     val author: String,
-    val year: Int
+    val year: String
 )
-
-// TODO mappers

@@ -8,10 +8,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.ammad.myapplication.domain.repository.Authenticator
+import com.ammad.myapplication.domain.repository.AuthenticatorRepository
 import com.ammad.myapplication.navigation.NavigationEvent
 import com.ammad.myapplication.navigation.Navigator
 import com.ammad.myapplication.navigation.Screen
+import com.ammad.myapplication.presentation.addBook.AddBookScreen
 import com.ammad.myapplication.presentation.dashboard.DashboardScreen
 import com.ammad.myapplication.presentation.login.LoginScreen
 import org.koin.compose.koinInject
@@ -21,11 +22,11 @@ import org.koin.compose.koinInject
 fun App() {
     MaterialTheme {
         val navigator = koinInject<Navigator>()
-        val authenticator = koinInject<Authenticator>()
+        val authenticatorRepository = koinInject<AuthenticatorRepository>()
         val navController = rememberNavController()
 
         val startDestination = remember {
-            if (authenticator.currentUser != null) Screen.Dashboard else Screen.Login
+            if (authenticatorRepository.currentUser != null) Screen.Dashboard else Screen.Login
         }
 
         LaunchedEffect(navController) {
@@ -49,6 +50,7 @@ fun App() {
         ) {
             composable<Screen.Login> { LoginScreen() }
             composable<Screen.Dashboard> { DashboardScreen() }
+            composable<Screen.AddBook> { AddBookScreen() }
         }
     }
 }

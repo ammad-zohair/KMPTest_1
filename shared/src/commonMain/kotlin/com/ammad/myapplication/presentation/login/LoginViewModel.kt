@@ -2,7 +2,7 @@ package com.ammad.myapplication.presentation.login
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.ammad.myapplication.domain.repository.Authenticator
+import com.ammad.myapplication.domain.repository.AuthenticatorRepository
 import com.ammad.myapplication.navigation.Navigator
 import com.ammad.myapplication.navigation.Screen
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -25,7 +25,7 @@ sealed interface LoginIntent {
 }
 
 class LoginViewModel(
-    private val authenticator: Authenticator,
+    private val authenticatorRepository: AuthenticatorRepository,
     private val navigator: Navigator,
 ) : ViewModel() {
 
@@ -46,11 +46,11 @@ class LoginViewModel(
         viewModelScope.launch {
             _state.update { it.copy(isSubmitting = true, errorMessage = null) }
             try {
-                authenticator.signUp(snapshot.email, snapshot.password)
+                authenticatorRepository.signUp(snapshot.email, snapshot.password)
                 navigator.replaceTo(Screen.Dashboard)
             } catch (_: Exception) {
                 try {
-                    authenticator.signIn(snapshot.email, snapshot.password)
+                    authenticatorRepository.signIn(snapshot.email, snapshot.password)
                     navigator.replaceTo(Screen.Dashboard)
                 } catch (signInException: Exception) {
                     _state.update { it.copy(errorMessage = signInException.message) }

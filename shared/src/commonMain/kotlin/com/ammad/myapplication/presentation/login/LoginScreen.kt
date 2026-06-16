@@ -18,6 +18,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.ammad.myapplication.presentation.components.CustomButton
+import com.ammad.myapplication.presentation.components.CustomTextField
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -40,30 +42,29 @@ private fun LoginContent(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        TextField(
+        CustomTextField(
             value = state.email,
             onValueChange = { onIntent(LoginIntent.EmailChanged(it)) },
-            label = { Text("Email") },
-            enabled = !state.isSubmitting,
+            label = "Email",
+            enabled = !state.isSubmitting
         )
         Spacer(Modifier.height(12.dp))
-        TextField(
+        CustomTextField(
             value = state.password,
             onValueChange = { onIntent(LoginIntent.PasswordChanged(it)) },
-            label = { Text("Password") },
-            visualTransformation = PasswordVisualTransformation(),
+            label = "Password",
             enabled = !state.isSubmitting,
+            isPasswordField = true
         )
         Spacer(Modifier.height(12.dp))
         if (state.errorMessage != null) {
             Text(state.errorMessage, color = MaterialTheme.colorScheme.error)
         }
         Spacer(Modifier.height(24.dp))
-        Button(
-            onClick = { onIntent(LoginIntent.Submit) },
+        CustomButton(
+            buttonText = if (state.isSubmitting) "Signing in…" else "Login",
             enabled = !state.isSubmitting,
-        ) {
-            Text(if (state.isSubmitting) "Signing in…" else "Login")
-        }
+            onClick = { onIntent(LoginIntent.Submit) }
+        )
     }
 }
